@@ -1,0 +1,47 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.2.3'
+    id 'io.spring.dependency-management' version '1.1.4'
+}
+
+group = 'com.example'
+version = '0.0.1-SNAPSHOT'
+
+java {
+    sourceCompatibility = '17'
+}
+
+repositories {
+    mavenCentral()
+}
+
+// 🔴 QUAN TRỌNG: Khai báo phiên bản Spring Cloud
+ext {
+    set('springCloudVersion', '2023.0.0')
+}
+
+dependencies {
+    // 🔴 QUAN TRỌNG: Spring Cloud Gateway - BẮT BUỘC
+    implementation 'org.springframework.cloud:spring-cloud-starter-gateway'
+
+    // Tùy chọn: DevTools để tự động reload
+    developmentOnly 'org.springframework.boot:spring-boot-devtools'
+
+    // Tùy chọn: Lombok để giảm code boilerplate
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
+    // Test
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}
+
+// 🔴 QUAN TRỌNG: Quản lý phiên bản Spring Cloud
+dependencyManagement {
+    imports {
+        mavenBom "org.springframework.cloud:spring-cloud-dependencies:${springCloudVersion}"
+    }
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
